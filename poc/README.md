@@ -10,12 +10,12 @@
 ## 実行（AI Agent PC / x86_64）
 
 1. Docker が利用可能なこと、空き容量、既存ワークロードへの影響を確認。ホストへの追加インストールや rootful/rootless 切替は本タスク外。
-2. Ubuntu 26.04 イメージの実際の digest、vcstool、vcs2l、ansible-core、mise の公開リリース番号と mise アーカイブ SHA256 を公式情報から確定する。24.04 は補足。mise のアーカイブ内部パスと必要サブコマンドを確認。未確認の値を推測しない。
-3. BASE_IMAGE、VCSTOOL_VERSION、VCS2L_VERSION、ANSIBLE_VERSION、MISE_VERSION、MISE_SHA256 を環境変数として export。BASE_IMAGE は digest 付き参照を用いる。
+2. Ubuntu 26.04 イメージの実際の digest を確認する。24.04 は補足。候補ツールの初期比較バージョンは tool-versions.mk に公式リリース情報に基づいて固定済み。インストール可否・CLI 互換性は実行で確認する。
+3. BASE_IMAGE を digest 付き参照で指定する。候補バージョンを変更する場合は変更理由、公式出典、実際のバージョンを記録する。mise のバイナリを変更する場合は SHA256 も同時に変更する。
 4. 以下を実行する。build は依存取得のためネットワークを使用する。test はネットワークなし・ホストマウントなしで実行。snapshot は公開8リポジトリの取得のみ。
 
 ```sh
-make -C poc build
+make -C poc build BASE_IMAGE=ubuntu@sha256:<確認済みのdigest>
 make -C poc test
 make -C poc snapshot
 ```
@@ -34,7 +34,7 @@ make -C poc snapshot
 ## 引継ぎで追加する実証
 
 優先順:
-1. build の実行、テスト環境の適合確認、共通試験の実測。候補の CLI 差異などハーネス不備だけを限定修正。baseline の失敗は修正しない。
+1. build の実行、テスト環境の適合確認、共通試験の実測。候補の CLI 差異などハーネス不備だけを限定修正。CI は実証用の固定入力と失敗の分類が確認できてから追加する（現時点では既存ワークフローを変更しない）。baseline の失敗は修正しない。
 2. 固定 core/子リポジトリを隔離環境に展開し、実物の vim/zsh/git のファイル配備を同じ契約で比較する。core の共通マクロは既存の注入経路を利用し、既存コンポーネントの install/setup 呼び出し漏れも記録。
 3. Git の複数リポジトリ部分失敗・オフライン再適用・ignored ファイル・宣言対象外の保護、permission denied、並行実行を追加。mise と vcs2l の status/diff/export の適合を計測する。
 4. KVM/QEMU の可否を読み取り専用確認。利用可能なら使い捨て VM で APT、Brewfile の代表部分、systemd、ロケール、タイムゾーン、再起動・drift 修復を比較。GUI/gnome は実セッションがある VM のみ。VM 作成ができない場合は BLOCKED。ホストの仮想化設定変更やパッケージ導入は別承認。
