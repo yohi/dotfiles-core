@@ -1,0 +1,8 @@
+*
+!Dockerfile
+!tests/
+!tests/**
+!candidates/
+!candidates/**
+!repos.lock.yaml
+!snapshot.py

@@ -1,0 +1,30 @@
+---
+- name: PoC ファイル配備（既存データを強制置換しない）
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: ソースを確認
+      ansible.builtin.stat:
+        path: "{{ source_path }}"
+        follow: false
+      register: source_stat
+    - name: ソースが存在すること
+      ansible.builtin.assert:
+        that:
+          - source_stat.stat.exists
+    - name: 既存ターゲットを確認
+      ansible.builtin.stat:
+        path: "{{ target_path }}"
+        follow: false
+      register: target_stat
+    - name: 未管理の既存データを拒否
+      ansible.builtin.assert:
+        that:
+          - not target_stat.stat.exists or (target_stat.stat.islnk | default(false) and target_stat.stat.lnk_source | default('') == source_path)
+    - name: リンクを配備
+      ansible.builtin.file:
+        src: "{{ source_path }}"
+        path: "{{ target_path }}"
+        state: link
+        force: false

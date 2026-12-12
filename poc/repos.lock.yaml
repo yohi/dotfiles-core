@@ -1,0 +1,33 @@
+repositories:
+  dotfiles-zsh:
+    type: git
+    url: https://github.com/yohi/dotfiles-zsh.git
+    version: 5cec8dbaeae8a23823c82f324c167ce15f6734c1
+  dotfiles-vim:
+    type: git
+    url: https://github.com/yohi/dotfiles-vim.git
+    version: 23e1c4b8fc88b9b614e04aa53d6de19256db82e6
+  dotfiles-git:
+    type: git
+    url: https://github.com/yohi/dotfiles-git.git
+    version: 8a906550242f0d4922fdb0dc1e6bcaff7ec77a6a
+  dotfiles-term:
+    type: git
+    url: https://github.com/yohi/dotfiles-term.git
+    version: fd5c656bb09fb5b801e9bdb08db44e158fd4c104
+  dotfiles-ide:
+    type: git
+    url: https://github.com/yohi/dotfiles-ide.git
+    version: 7fb01dd38daa976d880762b3fdd84d8421e8dd25
+  dotfiles-ai:
+    type: git
+    url: https://github.com/yohi/dotfiles-ai.git
+    version: 8bada5faa958294f5ae5757eee1269eec66bb1cb
+  dotfiles-gnome:
+    type: git
+    url: https://github.com/yohi/dotfiles-gnome.git
+    version: 950be744f97a309a01ae82c337fcccf0df7f9ed1
+  dotfiles-system:
+    type: git
+    url: https://github.com/yohi/dotfiles-system.git
+    version: 490d01d0a83dd1e33e1cbf83ce9417d8
